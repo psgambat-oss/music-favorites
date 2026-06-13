@@ -1,5 +1,12 @@
 # My Music Library — Changelog
 
+## v2.9 — 2026-06-13
+- **App expansion: Music & Audio Library**
+  - Header renamed to "My Music & Audio Library" to accommodate all audio content
+  - Now supports Peloton links, Audible, Podcasts, and any audio URLs alongside music
+  - "No Rating" is now the default rating for new entries (instead of 5 stars)
+  - "No Rating" appears as an option in all rating filters throughout the app
+
 ## v2.8 — 2026-05-30
 - **Header and rating styling refinements**
   - Sub-header text color changed to dark gray (#a0a0a2) for softer appearance

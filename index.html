@@ -10,8 +10,8 @@
   <link rel="apple-touch-icon" href="icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="My Music Library">
-  <title>My Music Library</title>
+  <meta name="apple-mobile-web-app-title" content="My Music & Audio Library">
+  <title>My Music & Audio Library</title>
   <style>
     :root {
       --bg:      #0a0a0a;
@@ -638,7 +638,7 @@
   <div class="app-header-top">
     <div class="app-title">
       <img src="app-logo.jpeg" alt="Music Library" class="app-logo">
-      <span>My Music Library</span>
+      <span>My Music & Audio Library</span>
     </div>
     <div class="header-actions">
       <button class="settings-btn" onclick="openSettingsModal()" title="Settings">⚙︎</button>
@@ -691,8 +691,8 @@
       </select>
     </div>
     <div class="modal-field">
-      <label>RATING (1-5 STARS ★)</label>
-      <input type="text" class="modal-input" id="modalRating" placeholder="1–5 or one–five" autocomplete="off"
+      <label>RATING (0 = NO RATING, 1-5 STARS ★)</label>
+      <input type="text" class="modal-input" id="modalRating" placeholder="0 for no rating, 1–5 or one–five" autocomplete="off"
         onfocus="ratingFieldFocus()" onblur="ratingFieldBlur()" oninput="ratingFieldInput()">
       <input type="hidden" id="modalRatingVal" value="4">
     </div>
@@ -1433,8 +1433,8 @@ function openAddModal() {
   document.getElementById('modalCategory').value = '';
   document.getElementById('modalType').value = 'album';
   document.getElementById('modalYear').value = '';
-  document.getElementById('modalRatingVal').value = '5';
-  document.getElementById('modalRating').value = formatRatingField(5);
+  document.getElementById('modalRatingVal').value = '0';
+  document.getElementById('modalRating').value = 'NO RATING';
   document.getElementById('modalUrl').value = '';
   document.getElementById('modalUrl').dataset.artUrl = '';
   document.getElementById('urlStatus').style.display = 'none';
@@ -2171,7 +2171,7 @@ async function exportData() {
   // iOS/Android: Use native share sheet if available
   if (navigator.canShare && navigator.canShare({ files: [file] }) && !window.showDirectoryPicker) {
     try {
-      await navigator.share({ files: [file], title: 'My Music Library Backup' });
+      await navigator.share({ files: [file], title: 'My Music & Audio Library Backup' });
     } catch (err) {
       // User cancelled share or error occurred
       console.log('Share cancelled', err);
