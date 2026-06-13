@@ -1357,7 +1357,7 @@ function renderFilters() {
   // Add "All" button if enabled - stays active for All view and No Link filter
   if (showAllButton) {
     const isAllActive = activeFilter === 'all' || activeFilter === 'noUrl';
-    buttons.push(`<button class="chip${isAllActive ? ' active' : ''}" onclick="setFilter('all')">All</button>`);
+    buttons.push(`<button class="chip${isAllActive ? ' active' : ''}" onclick="setFilter('all')">ALL</button>`);
   }
 
   // Add configured filter buttons (buttonConfigs is now just array of category names)
