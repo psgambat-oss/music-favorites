@@ -681,13 +681,11 @@
     <div class="modal-field">
       <label>Type</label>
       <select class="modal-input" id="modalType">
-        <option value="album">Album</option>
+        <option value="music">Music</option>
         <option value="playlist">Playlist</option>
-        <option value="single">Single</option>
+        <option value="audio">Audio</option>
+        <option value="mind-body">Mind & Body</option>
         <option value="holiday">Holiday</option>
-        <option value="affirmation">Affirmation</option>
-        <option value="hypnosis">Hypnosis</option>
-        <option value="sleep-music">Sleep Music</option>
       </select>
     </div>
     <div class="modal-field">
@@ -983,13 +981,11 @@ const FILTERS = {
 };
 
 const TYPE_ICON = {
-  playlist:      '📋',
-  album:         '💿',
-  single:        '🎵',
-  holiday:       '🎄',
-  hypnosis:      '🌀',
-  'sleep-music': '🎶',
-  affirmation:   '💬',
+  music:       '🎵',
+  playlist:    '🎶',
+  audio:       '🎧',
+  'mind-body': '☯️',
+  holiday:     '🎉',
 };
 
 // ─── APPLE MUSIC LINK ────────────────────────────────────────────────────────
@@ -1037,9 +1033,6 @@ function filterItems() {
       case 'review':      return item.toReview;
       case 'unrated':     return item.rating === 0 && !item.toReview;
       case 'noUrl':       return !item.url;
-      case 'album':       return item.type === 'album';
-      case 'playlist':    return item.type === 'playlist';
-      case 'single':      return item.type === 'single';
       default:            return true;
     }
   });
@@ -1122,7 +1115,7 @@ function renderCard(item, idx) {
 }
 
 function labelFor(type) {
-  const map = { playlist:'Playlist', single:'Single', holiday:'Holiday', hypnosis:'Hypnosis', 'sleep-music':'Sleep Music', affirmation:'Affirmation' };
+  const map = { music:'Music', playlist:'Playlist', audio:'Audio', 'mind-body':'Mind & Body', holiday:'Holiday' };
   return map[type] || type;
 }
 
@@ -1565,8 +1558,7 @@ async function fetchAllArt() {
   const status = document.getElementById('fetchAllStatus');
 
   const targets = data.filter(item =>
-    item.type !== 'affirmation' &&
-    item.type !== 'hypnosis' &&
+    item.type !== 'mind-body' &&
     !item.artUrl
   );
 
@@ -1858,7 +1850,7 @@ function populateImportCategoryDropdown() {
 }
 
 // ─── CSV IMPORT ───────────────────────────────────────────────────────────────
-const VALID_TYPES = ['album', 'playlist', 'single', 'audio', 'other'];
+const VALID_TYPES = ['music', 'playlist', 'audio', 'mind-body', 'holiday'];
 
 function downloadTemplate() {
   const link = document.createElement('a');

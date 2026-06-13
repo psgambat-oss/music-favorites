@@ -10,6 +10,7 @@
   - Now supports Peloton links, Audible, Podcasts, and any audio URLs alongside music
   - "No Rating" is now the default rating for new entries (instead of 5 stars)
   - "No Rating" appears as an option in all rating filters throughout the app
+  - Simplified entry types to 5 categories: Music (🎵), Playlist (🎶), Audio (🎧), Mind & Body (☯️), Holiday (🎉)
 
 ## v2.8 — 2026-05-30
 - **Header and rating styling refinements**
