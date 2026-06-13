@@ -1,6 +1,10 @@
 # My Music Library — Changelog
 
 ## v2.9 — 2026-06-13
+- **Bug fix: Rating "0" now saves correctly**
+  - Fixed parseRatingInput() to accept 0-5 range (was 1-5)
+  - Fixed ratingFieldBlur() to handle 0 as valid rating instead of treating it as falsy
+  - Entering "0" for "No Rating" now saves as 0, not converted to 1
 - **App expansion: Music & Audio Library**
   - Header renamed to "My Music & Audio Library" to accommodate all audio content
   - Now supports Peloton links, Audible, Podcasts, and any audio URLs alongside music

@@ -1448,7 +1448,7 @@ const RATING_LABELS = ['', 'ONE (1)', 'TWO (2)', 'THREE (3)', 'FOUR (4)', 'FIVE 
 function parseRatingInput(raw) {
   const s = (raw || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
   const n = parseInt(s);
-  if (!isNaN(n) && n >= 1 && n <= 5) return n;
+  if (!isNaN(n) && n >= 0 && n <= 5) return n;
   return RATING_WORDS[s] || null;
 }
 
@@ -1463,7 +1463,7 @@ function ratingFieldFocus() {
 
 function ratingFieldBlur() {
   const n = parseRatingInput(document.getElementById('modalRating').value);
-  if (n) {
+  if (n !== null && n !== undefined) {
     document.getElementById('modalRatingVal').value = n;
     document.getElementById('modalRating').value = formatRatingField(n);
   } else {
