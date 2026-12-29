@@ -47,6 +47,7 @@
       -webkit-backdrop-filter: blur(20px);
       padding: 12px 16px 10px;
       padding-top: calc(12px + env(safe-area-inset-top));
+      padding-right: max(16px, env(safe-area-inset-right)); /* clears right-side status icons on closed Duo; same as workout app */
       position: sticky;
       top: 0;
       z-index: 100;
@@ -57,7 +58,6 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
-      padding-right: env(safe-area-inset-right); /* 0 on regular iPhones; clears status icons on closed Duo */
     }
 
     .app-title {
