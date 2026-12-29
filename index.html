@@ -135,10 +135,15 @@
       margin-bottom: 0;
       border: none;
       border-bottom: none;
-      padding: 0 max(16px, env(safe-area-inset-right)) 0 16px; /* right: clears status icons on closed Duo */
+      padding: 0;
       width: 100vw;
       margin-left: calc(-50vw + 50%);
     }
+    /* Safari drops start padding on horizontally scrolling flex rows, so the edge spacing is done with spacers.
+       Right spacer clears the status icons on the closed Duo (inset 0 on regular iPhones). */
+    /* Spacers are 6px smaller than the edge spacing because the row's 6px gap also sits next to each spacer. */
+    .filter-row::before { content: ""; flex: 0 0 10px; }
+    .filter-row::after { content: ""; flex: 0 0 calc(max(16px, env(safe-area-inset-right)) - 6px); }
     .filter-row::-webkit-scrollbar { display: none; }
 
     .chip {
