@@ -135,7 +135,7 @@
       margin-bottom: 0;
       border: none;
       border-bottom: none;
-      padding: 0 16px;
+      padding: 0 max(16px, env(safe-area-inset-right)) 0 16px; /* right: clears status icons on closed Duo */
       width: 100vw;
       margin-left: calc(-50vw + 50%);
     }
