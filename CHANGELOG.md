@@ -1,5 +1,13 @@
 # My Music Library — Changelog
 
+## v2.10 — 2026-12-29
+- **Closed iPhone Duo: clear right-side status icons**
+  - App header, search bar and filter chips pad on the right with `max(16px, env(safe-area-inset-right))`
+  - List content pads on the right with the safe-area inset, so cards and the item count stop before the icons
+  - Settings header row pads on the right only, so the modal body keeps its full width
+  - Regular iPhones report a right inset of 0, so their layout does not change
+- **Settings version label** now shows the current version (was stuck at v2.2)
+
 ## v2.9 — 2026-06-13
 - **Bug fix: Rating "0" now saves correctly**
   - Fixed parseRatingInput() to accept 0-5 range (was 1-5)
