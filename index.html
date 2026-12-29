@@ -57,6 +57,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
+      padding-right: env(safe-area-inset-right); /* 0 on regular iPhones; clears status icons on closed Duo */
     }
 
     .app-title {
@@ -167,7 +168,7 @@
     }
 
     /* ── CONTENT ── */
-    .content { padding: 12px 16px; }
+    .content { padding: 12px calc(16px + env(safe-area-inset-right)) 12px 16px; } /* right inset: keeps cards and count row clear of status icons */
 
     .section-label {
       font-size: 11px;
@@ -718,7 +719,7 @@
 
 <div class="modal-overlay" id="settingsOverlay">
   <div class="modal" style="display:flex;flex-direction:column;max-height:85vh">
-    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;flex-shrink:0">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;flex-shrink:0;padding-right:env(safe-area-inset-right)">
       <h3 style="margin:0">⚙︎ Settings</h3>
       <span style="font-size:0.72rem;color:var(--dim)">v2.2</span>
     </div>
